@@ -129,13 +129,13 @@ export const Footer = () => {
           {/* Copyright & Made in Ethiopia */}
           <div className="flex flex-col sm:flex-row items-center gap-4 text-sm text-gray-500">
             <p>© {currentYear} yeChink. All rights reserved.</p>
-            <div className="flex items-center gap-1.5">
+            {/* <div className="flex items-center gap-1.5">
               <span>Made with</span>
               <Heart className="w-4 h-4 text-red-500 fill-red-500" />
               <span>in</span>
               <span className="text-lg">🇪🇹</span>
               <span>Ethiopia</span>
-            </div>
+            </div> */}
           </div>
         </div>
       </div>

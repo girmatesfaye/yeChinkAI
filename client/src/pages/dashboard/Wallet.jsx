@@ -14,7 +14,7 @@ import axios from "axios";
 
 export const Wallet = () => {
   const [user, setUser] = useState(getCurrentUser());
-  const [loading, setLoading] = useState(false);
+  const [loadingPackageId, setLoadingPackageId] = useState(null);
   const [error, setError] = useState(null);
 
   useEffect(() => {
@@ -36,17 +36,26 @@ export const Wallet = () => {
   }, []);
 
   const handleBuy = async (packageId) => {
-    setLoading(true);
+    console.log("handleBuy called for:", packageId);
+    setLoadingPackageId(packageId);
     setError(null);
     try {
+      console.log("Initializing transaction...");
       const data = await initializeTransaction(packageId);
+      console.log("Transaction initialized:", data);
+
       if (data.checkout_url) {
+        console.log("Redirecting to:", data.checkout_url);
         window.location.href = data.checkout_url;
+      } else {
+        console.error("No checkout_url in response", data);
+        setError("Failed to get payment link. Please try again.");
       }
     } catch (err) {
-      setError(err.message);
+      console.error("Buy error:", err);
+      setError(err.message || "Something went wrong.");
     } finally {
-      setLoading(false);
+      setLoadingPackageId(null);
     }
   };
 
@@ -254,7 +263,7 @@ export const Wallet = () => {
                   {/* Buy Button */}
                   <Button
                     onClick={() => handleBuy(pkg.id)}
-                    isLoading={loading}
+                    isLoading={loadingPackageId === pkg.id}
                     className={`w-full h-14 text-lg font-bold shadow-xl ${
                       pkg.popular
                         ? "bg-gradient-to-r from-brand-primary to-brand-accent shadow-brand-primary/50"

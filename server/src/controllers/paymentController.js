@@ -17,7 +17,7 @@ exports.initializePayment = async (req, res, next) => {
     return res.status(400).json({ message: "Invalid package" });
   }
 
-  const tx_ref = `tx-yenebirr-${Date.now()}`;
+  const tx_ref = `tx-yechink-${Date.now()}`;
 
   try {
     // 1. Create Pending Transaction in DB
@@ -39,8 +39,14 @@ exports.initializePayment = async (req, res, next) => {
       return_url: "http://localhost:5173/dashboard/success",
     });
 
+    console.log("Chapa Response in Controller:", chapaResponse);
+
+    // Check if checkout_url exists directly or nested
+    const checkout_url =
+      chapaResponse.data?.checkout_url || chapaResponse.checkout_url;
+
     res.json({
-      checkout_url: chapaResponse.data.checkout_url,
+      checkout_url: checkout_url,
       tx_ref: tx_ref,
     });
   } catch (error) {
@@ -59,7 +65,10 @@ exports.verifyPayment = async (req, res, next) => {
       const transaction = await Transaction.findOne({ tx_ref });
 
       if (!transaction || transaction.status === "success") {
-        return res.json({ message: "Transaction already processed" });
+        return res.json({
+          status: "success",
+          message: "Transaction already processed",
+        });
       }
 
       // Update DB

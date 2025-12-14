@@ -33,6 +33,8 @@ export const CreateMessage = () => {
   const [tone, setTone] = useState("respectful");
   const [copied, setCopied] = useState(false);
   const [credits, setCredits] = useState(0);
+  const [showWelcomeModal, setShowWelcomeModal] = useState(false);
+  const [showOutOfCreditsModal, setShowOutOfCreditsModal] = useState(false);
 
   const [formData, setFormData] = useState({
     recipientName: "",
@@ -45,6 +47,13 @@ export const CreateMessage = () => {
     const user = getCurrentUser();
     if (user) {
       setCredits(user.credits);
+    }
+
+    // Check for welcome modal logic
+    const showWelcome = localStorage.getItem("showWelcomeModal");
+    if (showWelcome === "true") {
+      setShowWelcomeModal(true);
+      localStorage.removeItem("showWelcomeModal");
     }
   }, []);
 
@@ -73,8 +82,12 @@ export const CreateMessage = () => {
       setGeneratedMessage(result);
       setCredits((prev) => Math.max(0, prev - 1));
     } catch (error) {
-      console.error("Failed to generate message", error);
-      alert(error.response?.data?.message || "Failed to generate message");
+      if (credits <= 0) {
+        setShowOutOfCreditsModal(true);
+      } else {
+        console.error("Failed to generate message", error);
+        alert(error.response?.data?.message || "Failed to generate message");
+      }
     } finally {
       setLoading(false);
     }
@@ -406,6 +419,75 @@ export const CreateMessage = () => {
           </motion.div>
         )}
       </AnimatePresence>
+
+      {/* Welcome Modal */}
+      {showWelcomeModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            className="bg-white dark:bg-gray-800 rounded-2xl p-8 max-w-md w-full text-center relative shadow-2xl border-2 border-brand-primary/20"
+          >
+            <div className="w-16 h-16 bg-brand-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+              <Sparkles className="w-8 h-8 text-brand-primary" />
+            </div>
+            <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">
+              Welcome to yeChink!
+            </h3>
+            <p className="text-gray-600 dark:text-gray-300 mb-6">
+              We're glad you're here. To get you started, we've added{" "}
+              <strong className="text-brand-primary">5 FREE credits</strong> to
+              your account!
+            </p>
+            <Button
+              size="lg"
+              className="w-full rounded-xl"
+              onClick={() => setShowWelcomeModal(false)}
+            >
+              Start Creating Messages
+            </Button>
+          </motion.div>
+        </div>
+      )}
+
+      {/* Out of Credits Modal */}
+      {showOutOfCreditsModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            className="bg-white dark:bg-gray-800 rounded-2xl p-8 max-w-md w-full text-center relative shadow-2xl border-2 border-red-100 dark:border-red-900/30"
+          >
+            <div className="w-16 h-16 bg-red-100 dark:bg-red-900/20 rounded-full flex items-center justify-center mx-auto mb-4">
+              <Coins className="w-8 h-8 text-red-500" />
+            </div>
+            <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">
+              Out of Credits
+            </h3>
+            <p className="text-gray-600 dark:text-gray-300 mb-6">
+              You've used all your free credits. Top up your wallet to continue
+              generating amazing AI messages!
+            </p>
+            <div className="flex gap-3">
+              <Button
+                variant="ghost"
+                className="flex-1"
+                onClick={() => setShowOutOfCreditsModal(false)}
+              >
+                Cancel
+              </Button>
+              <Link to="/dashboard/wallet" className="flex-1">
+                <Button
+                  size="lg"
+                  className="w-full rounded-xl bg-gradient-to-r from-brand-primary to-brand-accent"
+                >
+                  Top Up Wallet
+                </Button>
+              </Link>
+            </div>
+          </motion.div>
+        </div>
+      )}
     </motion.div>
   );
 };

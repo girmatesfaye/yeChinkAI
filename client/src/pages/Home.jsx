@@ -95,6 +95,8 @@ export const Home = () => {
     },
   ];
 
+  const token = getToken();
+
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-brand-dark transition-colors">
       <Navbar />
@@ -161,15 +163,17 @@ export const Home = () => {
               Get Started Free
               <ArrowRight className="ml-2 w-5 h-5" />
             </Button>
-            <Link to="#how-it-works">
-              <Button
-                variant="ghost"
-                size="lg"
-                className="rounded-full px-10 text-lg h-16 border-2 border-gray-300 dark:border-gray-600"
-              >
-                See How It Works
-              </Button>
-            </Link>
+            {!token && (
+              <Link to="#how-it-works">
+                <Button
+                  variant="ghost"
+                  size="lg"
+                  className="rounded-full px-10 text-lg h-16 border-2 border-gray-300 dark:border-gray-600"
+                >
+                  See How It Works
+                </Button>
+              </Link>
+            )}
           </motion.div>
 
           <motion.p
@@ -253,81 +257,83 @@ export const Home = () => {
       </section>
 
       {/* How It Works - Expanded */}
-      <section
-        id="how-it-works"
-        className="py-20 bg-gray-50 dark:bg-brand-dark"
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-center mb-16"
-          >
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4">
-              How yeChink Works
-            </h2>
-            <p className="text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-              Get your message ready in under a minute. It's that simple.
-            </p>
-          </motion.div>
+      {!token && (
+        <section
+          id="how-it-works"
+          className="py-20 bg-gray-50 dark:bg-brand-dark"
+        >
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="text-center mb-16"
+            >
+              <h2 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4">
+                How yeChink Works
+              </h2>
+              <p className="text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+                Get your message ready in under a minute. It's that simple.
+              </p>
+            </motion.div>
 
-          <div className="grid md:grid-cols-3 gap-8 lg:gap-12">
-            {howItWorks.map((step, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.15 }}
-                className="relative"
-              >
-                {/* Step Number */}
-                <div className="absolute -top-4 -left-4 w-12 h-12 bg-brand-primary text-white rounded-full flex items-center justify-center font-bold text-xl shadow-lg">
-                  {i + 1}
-                </div>
-
-                <div className="bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-lg hover:shadow-xl transition-shadow border border-gray-100 dark:border-gray-700 h-full">
-                  <div className="w-16 h-16 bg-brand-primary/10 rounded-2xl flex items-center justify-center mx-auto mb-6 text-brand-primary">
-                    <step.icon className="w-8 h-8" />
+            <div className="grid md:grid-cols-3 gap-8 lg:gap-12">
+              {howItWorks.map((step, i) => (
+                <motion.div
+                  key={i}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.15 }}
+                  className="relative"
+                >
+                  {/* Step Number */}
+                  <div className="absolute -top-4 -left-4 w-12 h-12 bg-brand-primary text-white rounded-full flex items-center justify-center font-bold text-xl shadow-lg">
+                    {i + 1}
                   </div>
 
-                  <h3 className="text-2xl font-bold mb-3 text-gray-900 dark:text-white text-center">
-                    {step.title}
-                  </h3>
+                  <div className="bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-lg hover:shadow-xl transition-shadow border border-gray-100 dark:border-gray-700 h-full">
+                    <div className="w-16 h-16 bg-brand-primary/10 rounded-2xl flex items-center justify-center mx-auto mb-6 text-brand-primary">
+                      <step.icon className="w-8 h-8" />
+                    </div>
 
-                  <p className="text-gray-600 dark:text-gray-300 text-center mb-4 leading-relaxed">
-                    {step.desc}
-                  </p>
+                    <h3 className="text-2xl font-bold mb-3 text-gray-900 dark:text-white text-center">
+                      {step.title}
+                    </h3>
 
-                  <div className="flex items-center justify-center gap-2 text-sm text-brand-primary font-semibold">
-                    <Clock className="w-4 h-4" />
-                    <span>~{step.time}</span>
+                    <p className="text-gray-600 dark:text-gray-300 text-center mb-4 leading-relaxed">
+                      {step.desc}
+                    </p>
+
+                    <div className="flex items-center justify-center gap-2 text-sm text-brand-primary font-semibold">
+                      <Clock className="w-4 h-4" />
+                      <span>~{step.time}</span>
+                    </div>
                   </div>
-                </div>
 
-                {/* Connector Arrow */}
-                {i < howItWorks.length - 1 && (
-                  <div className="hidden md:block absolute top-1/2 -right-6 lg:-right-8">
-                    <ArrowRight className="w-8 h-8 text-brand-primary/30" />
-                  </div>
-                )}
-              </motion.div>
-            ))}
+                  {/* Connector Arrow */}
+                  {i < howItWorks.length - 1 && (
+                    <div className="hidden md:block absolute top-1/2 -right-6 lg:-right-8">
+                      <ArrowRight className="w-8 h-8 text-brand-primary/30" />
+                    </div>
+                  )}
+                </motion.div>
+              ))}
+            </div>
+
+            <motion.div
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              viewport={{ once: true }}
+              className="mt-12 text-center"
+            >
+              <p className="text-lg text-gray-600 dark:text-gray-300 font-medium">
+                ⏱️ Total time: Less than 1 minute from start to share
+              </p>
+            </motion.div>
           </div>
-
-          <motion.div
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            className="mt-12 text-center"
-          >
-            <p className="text-lg text-gray-600 dark:text-gray-300 font-medium">
-              ⏱️ Total time: Less than 1 minute from start to share
-            </p>
-          </motion.div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* Key Features */}
       <section className="py-20 bg-white dark:bg-gray-900">
@@ -568,7 +574,7 @@ export const Home = () => {
               <ArrowRight className="ml-2 w-6 h-6" />
             </Button>
             <p className="mt-6 text-white/80 text-sm">
-              • Get 3 free credits on signup
+              • Get 5 free credits on signup
             </p>
           </motion.div>
         </div>

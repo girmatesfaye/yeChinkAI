@@ -19,7 +19,10 @@ export const initializeTransaction = async (packageId) => {
       { packageId },
       getAuthHeaders()
     );
-    return response.data; // { checkout_url: ... }
+    if (response.data.tx_ref) {
+      localStorage.setItem("pending_tx_ref", response.data.tx_ref);
+    }
+    return response.data; // { checkout_url: ..., tx_ref: ... }
   } catch (error) {
     throw new Error(
       error.response?.data?.message || "Failed to initialize payment"

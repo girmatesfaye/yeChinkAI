@@ -23,6 +23,7 @@ export const Register = () => {
 
     try {
       await register({ name, email, password });
+      localStorage.setItem("showWelcomeModal", "true");
       navigate("/dashboard/create");
       window.location.reload();
     } catch (err) {
